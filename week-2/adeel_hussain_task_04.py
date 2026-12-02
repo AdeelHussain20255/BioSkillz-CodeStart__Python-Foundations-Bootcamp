@@ -106,16 +106,18 @@ print(len([[1, 2], [3, 4]]))        # 6
 # Your code goes here:
 #===========================================================
 marks = [72, 95, 64]
-marks.append(88)                    # append() takes only ONE item; call it twice (or use extend)
-marks.append(50)
-print("Last:", marks[-1])           # marks[5] is out of range (indexes are 0-4); use -1 for the last item
+marks.extend([88, 50]) # append only takes one value at each iteration so we use extend instead
+print("Last:", marks[-1]) # the last index is (4 or -1) not 5
 
-best = sorted(marks)                # sort() returns None; use sorted() to get a new sorted list
-print("Sorted:", best)
+marks.sort() # we either use "best = sorted(marks)" function to do this, or we remove the assignment part. cuz sort returns none so here none is stored in best not the sorted list
+print("Sorted:", marks) # print marks here 
 
-point = (3, 4)
-point = (5, point[1])               # tuples are immutable; build a new tuple instead of point[0] = 5
-print("Point:", point)
+point = (3, 4) # tuples are immutable
+point_list = list(point) # type cast tuple --> list
+point_list[0] = 5        # now replace the the value at index zero 
+point = tuple(point_list)# type cast back list --> tuple
+
+print(point)
 #===========================================================
 #===========================================================
 # ------------------------------------------------------------
@@ -138,33 +140,42 @@ print("Point:", point)
 #===========================================================
 # Your code goes here:
 #===========================================================
-tasks = []
+task = []
 
 while True:
-    print("1) Add  2) Remove  3) Show  4) Quit")
-    choice = input("Choose: ")
+    choose = input("1) Add  2) Remove  3) Show  4) Quit Choose: ")
 
-    if choice == "1":
-        task = input("Task: ")
-        tasks.append(task)
-    elif choice == "2":
-        task = input("Task to remove: ")
-        if task in tasks:
-            tasks.remove(task)
-            print("Removed:", task)
+    if choose == "1":
+        add = input("Task: ")
+        task.append(add)
+
+    elif choose == "2":
+        remove = input("Task to remove: ")
+
+        if not remove.isdigit():
+            print("Please enter a valid number.")
         else:
-            print("That task isn't in the list.")
-    elif choice == "3":
-        if len(tasks) == 0:
-            print("No tasks yet.")
+            remove = int(remove)
+            
+            if 1 <= remove <= len(task):
+                remove_task = task.pop(remove - 1)
+                print(f"'{remove_task}' removed!")
+            else:
+                print("Task not found! Enter a valid Task number")
+
+    elif choose == "3":
+        if len(task) == 0:
+            print("The To-do list is empty.")
         else:
-            for i in range(len(tasks)):
-                print(str(i + 1) + ". " + tasks[i])
-    elif choice == "4":
+            for k in range(len(task)):
+                print(f"{k+1}. {task[k]}")
+                
+    elif choose == "4":
         print("Goodbye!")
         break
+        
     else:
-        print("Invalid choice. Please enter 1, 2, 3 or 4.")
+        print("Please enter a valid option.")
 #===========================================================
 #===========================================================
 # ############################################################
@@ -193,18 +204,32 @@ while True:
 #===========================================================
 # Your code goes here:
 #===========================================================
-text = input("Enter 5 numbers: ")
-parts = text.split()
+num = input("Enter 5 numers: ")
+sNum = num.split(" ")
 
-numbers = []
-for p in parts:
-    numbers.append(int(p))
+total = 0
+listNum = []
 
-print("Sorted :", sorted(numbers))
-print("Sum    :", sum(numbers))
-print("Average:", sum(numbers) / len(numbers))
-print("Largest:", max(numbers))
-print("Smallest:", min(numbers))
+for i in sNum:
+    listNum.append(int(i))
+
+
+largest = listNum[0]
+smallest = listNum[0]
+
+for j in listNum:
+      total += j
+
+      if j > largest:
+        largest = j
+
+      if j < smallest:
+            smallest = j
+
+listNum.sort()
+average = total / len(listNum)
+print(f"Sorted: {listNum}\nSum: {total}\nAverage: {average}\nLargest: {largest}\nSmallest: {smallest}")
+
 #===========================================================
 #===========================================================
 # ------------------------------------------------------------
@@ -214,7 +239,7 @@ print("Smallest:", min(numbers))
 # If your prediction was wrong, write one line explaining why.
 #
 # 1)  print([1, 2, 3] * 2)
-#     My prediction: [1, 2, 3, 1, 2, 3]
+#     My prediction: [1, 2, 3, 1, 2, 3] --> any data type multiplied by a interger multiples that valuse that many time like writing em that many times
 #
 # 2)  x = [4, 7, 1]
 #     x.insert(1, 9)
@@ -224,17 +249,17 @@ print("Smallest:", min(numbers))
 # 3)  y = [1, 2, 2, 3]
 #     y.remove(2)
 #     print(y)
-#     My prediction: [1, 2, 3]  (remove() deletes only the first 2)
+#     My prediction: [1, 2, 3]  --> remove() deletes only the first 2 (value)
 #
 # 4)  print(sorted([3, 1, 2], reverse=True))
-#     My prediction: [3, 2, 1]
+#     My prediction: [3, 2, 1] --> by default reverse is false, so this sorts the lost in decending order
 #
 # 5)  a, b, c = (1, 2, 3)
 #     print(b)
-#     My prediction: 2
+#     My prediction: 2 --> a=1, b=2, c=3
 #
-# 6)  print(" ".join(["Code", "Start"]))
-#     My prediction: Code Start
+# 6)  print(" ".join(["Code", "Start"])) --> ["Code", "Start"] is a list
+#     My prediction: Code Start --> .join() is a string method that takes all the values from the list and comcines them into a string
 #===========================================================
 # Your code goes here:
 #===========================================================
@@ -278,13 +303,18 @@ print(" ".join(["Code", "Start"]))  # 6
 # Your code goes here:
 #===========================================================
 names = ["ali", "sara", "omar"]
-names.append("zara")                # Bug 1: lists have append(), not add()
+names.append("zara") # there is no such method as .add() in python, .append() is used to add values to list
 
-for i in range(len(names)):         # Bug 2: len(names) + 1 goes one index too far (IndexError)
+for i in range(len(names)): # we dont need to do +1 the length of the list starts counting from 1 (not 0)
     print(names[i].title())
 
-names.remove("sara")                # Bug 3: the list holds "sara" (lowercase); "Sara" is not found
-print("Total:", len(names))         # Bug 4: missing closing parenthesis
+# or (does the same thing)
+
+# for i in names:
+#     print(i.title())
+
+names.remove("Sara") # the 1st letter is uppercasen, 's' of sara should be lowercase 
+print("Total:", len(names)) # missing closing parenthesis
 #===========================================================
 #===========================================================
 # ------------------------------------------------------------
@@ -305,12 +335,11 @@ print("Total:", len(names))         # Bug 4: missing closing parenthesis
 #===========================================================
 numbers = [3, 7, 3, 9, 7, 1, 3]
 unique = []
+for i in numbers:
+    if i not in unique:
+        unique.append(i)
 
-for n in numbers:
-    if n not in unique:
-        unique.append(n)
-
-print(unique)
+unique[:]
 #===========================================================
 #===========================================================
 # ------------------------------------------------------------
@@ -336,14 +365,15 @@ print(unique)
 #===========================================================
 # Your code goes here:
 #===========================================================
-# Option A: Codons
-dna = input("Enter a DNA sequence: ").strip().upper()
-codons = []
+dnaSeq = input("Enter the DNA Sequance: ").strip().upper()
+listSeq = []
 
-for i in range(0, len(dna) - 2, 3):     # step by 3; stops before an incomplete last codon
-    codons.append(dna[i:i + 3])
+count = 0 # no need to use this we can just do len(listSeq) to get the count
+# len(dnaSeq) - 2: stop 2 steps early so we don't grab a leftover 1 or 2 letter chunk at the end, remember it has 3 valuse to skip too
+for i in range(0, len(dnaSeq) - 2, 3): 
+    listSeq.append(dnaSeq[i:i+3])
+    count += 1
 
-print(codons)
-print(len(codons), "codons")
+print(f"{listSeq} --> {count} codons")
 #===========================================================
 #===========================================================
