@@ -53,7 +53,7 @@ codestart-tasks/
 | Week | Focus | Progress |
 |:---:|---|:---:|
 | 01 | Python Fundamentals | 🟢 Completed |
-| 02 | Loops, Lists & Tuples | ⚪ Upcoming |
+| 02 | Loops, Lists & Tuples | 🟢 Completed |
 | 03 | Dictionaries, Sets & Functions | 🟡 In Progress |
 | 04 | NumPy, pandas & Git/GitHub | ⚪ Upcoming |
 
