@@ -29,11 +29,13 @@ codestart-tasks/
 │
 ├── week-01/
 │   ├── adeel_task_01.py
-|   ├── adeel_task_02.py
-│   └── README.md
+│   └── adeel_task_02.py
 │
 ├── week-02/
-│   └── ...
+│   ├── adeel_task_03.py
+|   ├── adeel_task_04.py
+│   └── week_2_CW.ipynb
+
 │
 ├── week-03/
 │   └── ...
@@ -50,9 +52,9 @@ codestart-tasks/
 
 | Week | Focus | Progress |
 |:---:|---|:---:|
-| 01 | Python Fundamentals | 🟡 In Progress |
+| 01 | Python Fundamentals | 🟢 Completed |
 | 02 | Loops, Lists & Tuples | ⚪ Upcoming |
-| 03 | Dictionaries, Sets & Functions | ⚪ Upcoming |
+| 03 | Dictionaries, Sets & Functions | 🟡 In Progress |
 | 04 | NumPy, pandas & Git/GitHub | ⚪ Upcoming |
 
 ## 🛠️ Tools & Technologies
